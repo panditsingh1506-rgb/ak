@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoEcho | Social Awareness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-emerald-50 text-slate-800 min-h-screen">
+
+    <nav class="bg-white shadow-sm p-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-emerald-700">EcoEcho</h1>
+            <div class="bg-emerald-100 text-emerald-800 px-4 py-1 rounded-full font-semibold">
+                Impact Score: <span id="score">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-4xl mx-auto py-12 px-4 text-center">
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-2">Hear the Earth, Lead the Change.</h2>
+        <p class="text-lg text-slate-600">Log your daily good gestures and watch your community impact grow.</p>
+    </header>
+
+    <main class="max-w-xl mx-auto px-4 pb-20">
+        <div class="bg-white rounded-2xl shadow-xl p-6 border border-emerald-100">
+            <h3 class="text-xl font-bold mb-6 text-slate-700 border-b pb-2">Today's Good Gestures</h3>
+            
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                    <div>
+                        <p class="font-semibold">Used Public Transport</p>
+                        <p class="text-sm text-emerald-600">+10 Points</p>
+                    </div>
+                    <button onclick="updateImpact(10)" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:shadow-lg active:scale-95 transition-all">Log</button>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                    <div>
+                        <p class="font-semibold">Planted a Seedling</p>
+                        <p class="text-sm text-emerald-600">+50 Points</p>
+                    </div>
+                    <button onclick="updateImpact(50)" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:shadow-lg active:scale-95 transition-all">Log</button>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                    <div>
+                        <p class="font-semibold">Zero Waste Day</p>
+                        <p class="text-sm text-emerald-600">+25 Points</p>
+                    </div>
+                    <button onclick="updateImpact(25)" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:shadow-lg active:scale-95 transition-all">Log</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-sm text-slate-400">
+            Built for the Good Gesture Hackathon 2024
+        </div>
+    </main>
+
+    <script>
+        let currentScore = 0;
+        const scoreDisplay = document.getElementById('score');
+
+        function updateImpact(points) {
+            currentScore += points;
+            scoreDisplay.innerText = currentScore;
+            
+            // Simple animation effect
+            scoreDisplay.classList.add('scale-125', 'text-emerald-500');
+            setTimeout(() => {
+                scoreDisplay.classList.remove('scale-125', 'text-emerald-500');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
